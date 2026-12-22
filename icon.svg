@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-labelledby="firefly-skin-icon-title">
+  <title id="firefly-skin-icon-title">Firefly skin butterfly</title>
+  <defs>
+    <linearGradient id="firefly-skin-wing" x1="6" y1="7" x2="30" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4AC9FF"/>
+      <stop offset="0.52" stop-color="#7287FF"/>
+      <stop offset="1" stop-color="#A46CFF"/>
+    </linearGradient>
+  </defs>
+  <path d="M17.2 16.1C14.7 12.9 10.2 9.1 7.1 8.5c-1.2 2.7-.2 5.9 2.2 7.8 2.1 1.7 5 2.2 7.9 1.5Z" fill="url(#firefly-skin-wing)"/>
+  <path d="M18.8 16.1c2.5-3.2 7-7 10.1-7.6 1.2 2.7.2 5.9-2.2 7.8-2.1 1.7-5 2.2-7.9 1.5Z" fill="url(#firefly-skin-wing)"/>
+  <path d="M17.2 18.1c-2.7-.5-6 .2-7.7 1.8-.9 2.2 0 4.5 2 4.8 2.4.4 4.8-2.1 5.7-6.6Z" fill="url(#firefly-skin-wing)" fill-opacity="0.9"/>
+  <path d="M18.8 18.1c2.7-.5 6 .2 7.7 1.8.9 2.2 0 4.5-2 4.8-2.4.4-4.8-2.1-5.7-6.6Z" fill="url(#firefly-skin-wing)" fill-opacity="0.9"/>
+  <path d="M17.3 15.8c1.4-.7 2.5.4 2.1 1.9l-1.1 3.6-1.1-3.6c-.4-1.5.2-2.5.1-1.9Z" fill="#EAF8FF"/>
+  <circle cx="27.8" cy="7.3" r="1.5" fill="#7CE7FF"/>
+</svg>
