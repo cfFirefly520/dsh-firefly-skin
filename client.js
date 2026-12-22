@@ -231,13 +231,21 @@ window.__ModuleLoader__.load({
         const bottomY = top + availableHeight - height;
         const overlap = Math.max(0, Math.ceil((rightTop - area.top) - bottomY));
         if (overlap < height) {
+          let topMask;
+          if (overlap > 0) {
+            // Let the right panel grow without resizing the artwork: the part
+            // hidden by the panel is transparent, and the visible art fades in
+            // softly from the panel's lower edge instead of starting at a cut.
+            const rampEnd = Math.min(height, overlap + 72);
+            topMask = 'linear-gradient(to bottom, transparent 0px, transparent ' + overlap + 'px, #000 ' + rampEnd + 'px, #000 100%)';
+          }
           rails.push({
             side: 'right',
             x: Math.round(bodyLeft + rightBoundary - rightWidth),
             y: bottomY,
             width: rightWidth,
             height: height,
-            clipTop: overlap > 0 ? overlap : undefined,
+            mask: topMask,
           });
         }
       }
@@ -251,8 +259,7 @@ window.__ModuleLoader__.load({
       return a.rails.every(function (rail, index) {
         const other = b.rails[index];
         return rail.side === other.side && rail.x === other.x && rail.y === other.y
-          && rail.width === other.width && rail.height === other.height && rail.mask === other.mask
-          && rail.clipTop === other.clipTop;
+          && rail.width === other.width && rail.height === other.height && rail.mask === other.mask;
       });
     }
 
@@ -394,7 +401,6 @@ window.__ModuleLoader__.load({
             height: rail.height + 'px',
             maskImage: rail.mask,
             WebkitMaskImage: rail.mask,
-            clipPath: rail.clipTop === undefined ? undefined : 'inset(' + rail.clipTop + 'px 0px 0px 0px)',
           },
         }, h('img', {
           className: 'dsh-firefly-skin__art',
