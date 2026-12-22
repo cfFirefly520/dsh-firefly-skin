@@ -190,19 +190,22 @@ window.__ModuleLoader__.load({
       const wantLeft = display === 'left' || display === 'both';
       const wantRight = display === 'right' || display === 'both';
 
-      // Fill the available height like the original tall rail. Width may reach
-      // all the way to the transcript column (or to a right-side panel), so
-      // the full hand stays in frame without painting over any text.
+      // The left art fills the available height even when its width reaches
+      // into the transcript column (its intruding part is faded below). The
+      // right art keeps one fixed, viewport-derived size and never reads the
+      // Session panel height, so middle content cannot resize it.
       const fitWidth = function (height) {
         const width = Math.floor(height * ART_RATIO);
         return width >= MIN_ART_WIDTH ? width : null;
       };
       const leftWidth = wantLeft ? fitWidth(availableHeight) : null;
-      const rightAvailableHeight = Math.floor(body.bottom - rightTop - BOTTOM_GAP);
-      const rightWidth = wantRight && rightAvailableHeight > 0 ? fitWidth(rightAvailableHeight) : null;
+      let rightWidth = null;
+      if (wantRight) {
+        const candidate = Math.min(Math.floor(availableHeight * ART_RATIO), Math.floor(roomRight));
+        if (candidate >= MIN_ART_WIDTH) rightWidth = candidate;
+      }
       if (leftWidth === null && rightWidth === null) return null;
       const textLeft = centerX - textWidth / 2;
-      const textRight = centerX + textWidth / 2;
       const rails = [];
       if (leftWidth !== null) {
         const height = Math.floor(leftWidth / ART_RATIO);
@@ -225,23 +228,20 @@ window.__ModuleLoader__.load({
       }
       if (rightWidth !== null) {
         const height = Math.floor(rightWidth / ART_RATIO);
-        const artStart = rightBoundary - rightWidth;
-        let mask;
-        if (artStart < textRight - 0.5) {
-          const textEdge = Math.max(0, textRight - artStart);
-          const opaqueStart = Math.max(textEdge, rightWidth - roomRight);
-          mask = 'linear-gradient(to right, rgba(0, 0, 0, 0.08) 0px, rgba(0, 0, 0, 0.20) ' + textEdge + 'px, #000 ' + opaqueStart + 'px, #000 100%)';
+        const bottomY = top + availableHeight - height;
+        const overlap = Math.max(0, Math.ceil((rightTop - area.top) - bottomY));
+        if (overlap < height) {
+          rails.push({
+            side: 'right',
+            x: Math.round(bodyLeft + rightBoundary - rightWidth),
+            y: bottomY,
+            width: rightWidth,
+            height: height,
+            clipTop: overlap > 0 ? overlap : undefined,
+          });
         }
-        rails.push({
-          side: 'right',
-          x: Math.round(bodyLeft + rightBoundary - rightWidth),
-          y: Math.round(rightTop - area.top + Math.max(0, (rightAvailableHeight - height) / 2)),
-          width: rightWidth,
-          height: height,
-          mask: mask,
-        });
       }
-      return { rails: rails };
+      return rails.length === 0 ? null : { rails: rails };
     }
 
     function sameLayout(a, b) {
@@ -251,7 +251,8 @@ window.__ModuleLoader__.load({
       return a.rails.every(function (rail, index) {
         const other = b.rails[index];
         return rail.side === other.side && rail.x === other.x && rail.y === other.y
-          && rail.width === other.width && rail.height === other.height && rail.mask === other.mask;
+          && rail.width === other.width && rail.height === other.height && rail.mask === other.mask
+          && rail.clipTop === other.clipTop;
       });
     }
 
@@ -393,6 +394,7 @@ window.__ModuleLoader__.load({
             height: rail.height + 'px',
             maskImage: rail.mask,
             WebkitMaskImage: rail.mask,
+            clipPath: rail.clipTop === undefined ? undefined : 'inset(' + rail.clipTop + 'px 0px 0px 0px)',
           },
         }, h('img', {
           className: 'dsh-firefly-skin__art',
