@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-firefly-skin",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Runs the uncropped Firefly artwork the full height beside the conversation, mirrored on the right with readable text, and configurable left/right placement.",
@@ -13,7 +13,7 @@
     "url": "https://github.com/cfFirefly520/dsh-firefly-skin/issues"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.4"
+    "dsh": "^0.4.0-rc.1"
   },
   "exports": {
     ".": "./index.js",

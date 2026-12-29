@@ -10,7 +10,7 @@
 2. 输入 `https://github.com/cfFirefly520/dsh-firefly-skin.git` 安装；如果界面要求显式 Git 协议，可使用 `git+https://github.com/cfFirefly520/dsh-firefly-skin.git`。
 3. 安装完成后启用插件，打开「流萤 · 侧畔微光」里的「展示位置」选择**仅左侧 / 仅右侧 / 两侧同时**。
 
-插件包含构建好的客户端文件、两张 WebP 素材与内置的最小依赖，不需要安装 npm 依赖或执行构建脚本。需要 DeepSeek Harness `^0.3.0-rc.4`。
+插件包含构建好的客户端文件、两张 WebP 素材与内置的最小依赖，不需要安装 npm 依赖或执行构建脚本。当前版本 `1.1.0` 需要 DeepSeek Harness `^0.4.0-rc.1`。
 
 ## 行为
 
